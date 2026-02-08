@@ -1,0 +1,79 @@
+table DaxMeasurePractice
+	lineageTag: 7fc360a3-27b9-4a48-8ac6-87524a02ae18
+
+	measure 'Total Bookings 1' = COUNTROWS(FactBookings)
+		formatString: 0
+		lineageTag: 192aad0d-9af7-4789-b377-436ca15d07da
+
+	measure 'Completed Trips 1' = CALCULATE(COUNTROWS(FactBookings), FactBookings[BookingStatus] = "Completed")
+		formatString: 0
+		lineageTag: a453ead0-89fa-4632-8bb2-5810a039eaf7
+
+	measure 'Cancellation Rate % 1' = DIVIDE(CALCULATE(COUNTROWS(FactBookings), FactBookings[CancellationFlag]= 1),[Total Bookings 1])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9129c963-52a3-4473-a727-737126b6c94f
+
+	measure 'JULY BOOKINGS' = CALCULATE([Total Bookings 1],DimDate[Month]= 7)
+		formatString: 0
+		lineageTag: 717cb2ca-6693-4bda-9711-8e56178c2969
+
+	measure 'August Bookings' = CALCULATE([Total Bookings 1], DimDate[Month] = 8)
+		formatString: 0
+		lineageTag: c827880e-5cc0-41ba-96b3-1d46b1dd227d
+
+	measure 'September Bookings' = CALCULATE(COUNTROWS(FactBookings),DimDate[Month] = 9)
+		formatString: 0
+		lineageTag: 4cf794f4-467a-4e38-9cd2-1f3657e583ac
+
+	measure 'Completion Rate % 1' = DIVIDE(CALCULATE(COUNTROWS(FactBookings), FactBookings[CancellationFlag] = 0), [Total Bookings 1])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b79b562f-a8ec-4bbd-8ce2-c652dc2ecc8c
+
+	measure 'August completion %' = (CALCULATE([Completion Rate % 1],DimDate[Month]=8))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c51ffbb1-339d-46c2-a047-da333c62775f
+
+	measure 'sept completion %' = (CALCULATE([Completion Rate % 1],DimDate[Month]=9))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2a45de91-5f75-4e58-b80c-1f83f2a20218
+
+	measure 'Late ETA % 1' = ```
+			
+			DIVIDE(
+			    COUNTROWS(
+			        FILTER(
+			            FactBookings,
+			            FactBookings[ETAAtBookingMinutes] > 10
+			        )
+			    ),
+			    [Total Bookings]
+			)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: fb76d03a-fd3c-4299-be11-4d51c03108ca
+
+	measure 'SEP AVG eta' = CALCULATE(AVERAGE(FactBookings[ETAAtBookingMinutes]), DimDate[Month] = 9, FactBookings[ETAAtBookingMinutes] > 10)
+		lineageTag: bcdfbcc5-b48c-40cb-89ea-d7b8d22edfb8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column1
+		dataType: string
+		lineageTag: 67c36acf-e15c-450b-9c6a-d2ee3fa3fb9c
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DaxMeasurePractice = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

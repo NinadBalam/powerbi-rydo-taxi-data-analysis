@@ -1,0 +1,34 @@
+relationship AutoDetected_0da250e0-eb32-491b-baca-fb7b1d186107
+	fromColumn: FactBookings.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+
+relationship de6b00d7-d7a7-44f8-aaa9-53fac7f9ee5a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.Date
+	toColumn: LocalDateTable_a6daaa0f-d67d-4158-8f32-12e52aabf57a.Date
+
+relationship AutoDetected_f991e09c-6087-4625-978d-65bab6319a2e
+	fromColumn: FactBookings.DateKey
+	toColumn: DimDate.DateKey
+
+relationship AutoDetected_7cc66cf4-fd38-40ef-a6df-68a05e1ad1db
+	fromColumn: FactBookings.DriverKey
+	toColumn: DimDriver.DriverKey
+
+relationship AutoDetected_571527e3-bfe0-4bea-9371-70963e010b6e
+	fromColumn: FactBookings.PaymentKey
+	toColumn: DimPayment.PaymentKey
+
+relationship AutoDetected_4552e4c5-f7bd-40ea-bdb2-f7067eaef33b
+	fromColumn: FactBookings.VehicleKey
+	toColumn: DimVehicle.VehicleKey
+
+relationship 8744b7da-4f95-e4b5-4c93-82beb5dd1c0d
+	fromColumn: FactBookings.PickupLocationKey
+	toColumn: DimLocation.LocationKey
+
+relationship bc293642-e04f-4d7d-3953-5f6595a6ae3a
+	isActive: false
+	fromColumn: FactBookings.DropLocationKey
+	toColumn: DimLocation.LocationKey
+

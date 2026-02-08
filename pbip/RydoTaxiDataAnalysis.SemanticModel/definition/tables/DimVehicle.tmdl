@@ -1,0 +1,49 @@
+table DimVehicle
+	lineageTag: 43c8ab60-04be-4333-a576-a4aac48b0736
+
+	column VehicleKey
+		dataType: int64
+		formatString: 0
+		lineageTag: fe7e889b-61a6-4707-a5a7-b149e7c02a19
+		summarizeBy: none
+		sourceColumn: VehicleKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column VehicleType
+		dataType: string
+		lineageTag: 5c4ea620-6b2d-40b5-aa79-3ad821f0955b
+		summarizeBy: none
+		sourceColumn: VehicleType
+
+		annotation SummarizationSetBy = Automatic
+
+	column FuelType
+		dataType: string
+		lineageTag: 827a15a4-4761-406d-a875-325ea4da82c1
+		summarizeBy: none
+		sourceColumn: FuelType
+
+		annotation SummarizationSetBy = Automatic
+
+	column VehicleAgeYears
+		dataType: int64
+		formatString: 0
+		lineageTag: ac59207c-1657-4b71-93eb-876aab8ca00e
+		summarizeBy: none
+		sourceColumn: VehicleAgeYears
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimVehicle = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Ninad\Desktop\NB Project\Dataset\DimVehicle.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"VehicleKey", Int64.Type}, {"VehicleType", type text}, {"FuelType", type text}, {"VehicleAgeYears", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

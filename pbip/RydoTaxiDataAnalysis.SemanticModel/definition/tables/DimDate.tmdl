@@ -1,0 +1,93 @@
+table DimDate
+	lineageTag: 1b2bf75f-411a-4ec0-941a-2c099c3efbf3
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ab3c1a0-d12a-47ad-885a-660f588ff841
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c87b9d8e-5e43-40eb-b3ef-7df497aa963a
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: de6b00d7-d7a7-44f8-aaa9-53fac7f9ee5a
+			defaultHierarchy: LocalDateTable_a6daaa0f-d67d-4158-8f32-12e52aabf57a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DayOfWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: 56bf5fb1-ad65-4052-8007-db33f8b07d37
+		summarizeBy: sum
+		sourceColumn: DayOfWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWeekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1840bc54-45b3-46d2-8ca5-507aebf34eef
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 98083162-c1ec-4305-bfa9-4d24ef951aa1
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: e607f95e-cb1e-41c3-9d8a-ee608afd12c4
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c607da8-2926-4e3b-9523-3d32bb52e74e
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsHighDemandDay
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: eb3e81b0-5477-418f-b421-36e93fedd558
+		summarizeBy: none
+		sourceColumn: IsHighDemandDay
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Ninad\Desktop\NB Project\Dataset\DimDate.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"DateKey", Int64.Type}, {"Date", type date}, {"DayOfWeek", Int64.Type}, {"IsWeekend", type logical}, {"Month", Int64.Type}, {"Quarter", type text}, {"Year", Int64.Type}, {"IsHighDemandDay", type logical}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,216 @@
+table FactBookings
+	lineageTag: b495aba1-35fb-47cc-a5f9-913a68fd17c5
+
+	column BookingKey
+		dataType: int64
+		formatString: 0
+		lineageTag: c38ca168-d654-4907-bc4b-b596ebb50494
+		summarizeBy: count
+		sourceColumn: BookingKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: ee5f12d2-2c23-4ff9-9b08-776aca8763b1
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: f234a70b-ff44-4305-a875-4dc9770daee3
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DriverKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a400d1a-89c8-485b-92c0-8a187551ae6a
+		summarizeBy: none
+		sourceColumn: DriverKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column VehicleKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 585707d4-7c7e-41f7-96c2-ccc6a08d3857
+		summarizeBy: none
+		sourceColumn: VehicleKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PickupLocationKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 20495030-69aa-4424-8c01-7ccf0b133b23
+		summarizeBy: none
+		sourceColumn: PickupLocationKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DropLocationKey
+		dataType: int64
+		formatString: 0
+		lineageTag: f3606466-23ae-47b2-9901-00ecdbc9793c
+		summarizeBy: count
+		sourceColumn: DropLocationKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 88929fb7-9061-40cf-9f84-3728f2496f2e
+		summarizeBy: none
+		sourceColumn: PaymentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DistanceKM
+		dataType: double
+		lineageTag: 11c36418-e366-450c-8c36-bbeb25828d3c
+		summarizeBy: sum
+		sourceColumn: DistanceKM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ETAAtBookingMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d8b62ab-5045-477f-be02-ee6691fb2028
+		summarizeBy: sum
+		sourceColumn: ETAAtBookingMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column EstimatedTimeMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 7566fc3a-0dbf-424b-b6a6-0bb7722d007a
+		summarizeBy: sum
+		sourceColumn: EstimatedTimeMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualTimeMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: bc019e39-986b-45c6-ae80-1d40b67f64c0
+		summarizeBy: sum
+		sourceColumn: ActualTimeMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column SurgeMultiplier
+		dataType: double
+		lineageTag: 82862faa-cdf1-483a-a021-4b621ee57e2a
+		summarizeBy: sum
+		sourceColumn: SurgeMultiplier
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotalFareINR
+		dataType: double
+		lineageTag: 139d02bf-4be6-4d23-9cea-6ad64bd2cd95
+		summarizeBy: sum
+		sourceColumn: TotalFareINR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PlatformCommissionINR
+		dataType: double
+		lineageTag: e9d1c492-7664-4abe-9ed7-6e37ce090de0
+		summarizeBy: sum
+		sourceColumn: PlatformCommissionINR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DriverPayoutINR
+		dataType: double
+		lineageTag: f9d5e46e-1d40-4931-8105-47be1f4fae5c
+		summarizeBy: sum
+		sourceColumn: DriverPayoutINR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BookingStatus
+		dataType: string
+		lineageTag: 734d120c-1c6d-4100-a38a-8d8b0cd9d42c
+		summarizeBy: none
+		sourceColumn: BookingStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column CancellationFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: a42e1a7d-5cbf-45e9-b553-3753e333790b
+		summarizeBy: sum
+		sourceColumn: CancellationFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column CancellationReason
+		dataType: string
+		lineageTag: ac0718f0-0e58-46fe-ae82-40c24aad87fe
+		summarizeBy: none
+		sourceColumn: CancellationReason
+
+		annotation SummarizationSetBy = Automatic
+
+	column CancellationFeeINR
+		dataType: int64
+		formatString: 0
+		lineageTag: 98e40cdb-f122-41cc-845f-c547ebb31c45
+		summarizeBy: sum
+		sourceColumn: CancellationFeeINR
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ETA Bucket' = ```
+			
+			SWITCH(
+			    TRUE(),
+			    FactBookings[ETAAtBookingMinutes] <= 6, "≤ 6 mins",
+			    FactBookings[ETAAtBookingMinutes] <= 9, "7–9 mins",
+			    FactBookings[ETAAtBookingMinutes] <= 12, "10–12 mins",
+			    "> 12 mins"
+			)
+			
+			```
+		lineageTag: 6149f560-9cc3-44e5-842a-46714cadbd59
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactBookings = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Ninad\Desktop\NB Project\Dataset\FactBookings.csv"),[Delimiter=",", Columns=20, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"BookingKey", Int64.Type}, {"DateKey", Int64.Type}, {"CustomerKey", Int64.Type}, {"DriverKey", Int64.Type}, {"VehicleKey", Int64.Type}, {"PickupLocationKey", Int64.Type}, {"DropLocationKey", Int64.Type}, {"PaymentKey", Int64.Type}, {"DistanceKM", type number}, {"ETAAtBookingMinutes", Int64.Type}, {"EstimatedTimeMinutes", Int64.Type}, {"ActualTimeMinutes", Int64.Type}, {"SurgeMultiplier", type number}, {"TotalFareINR", type number}, {"PlatformCommissionINR", type number}, {"DriverPayoutINR", type number}, {"BookingStatus", type text}, {"CancellationFlag", Int64.Type}, {"CancellationReason", type text}, {"CancellationFeeINR", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

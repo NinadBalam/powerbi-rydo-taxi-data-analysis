@@ -1,0 +1,198 @@
+table FlatRaw_Bookings_1M
+	lineageTag: 14ae799a-0506-4b01-964f-47df79288699
+
+	column BookingKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f0ee612-466a-466c-a389-f0593f902353
+		summarizeBy: count
+		sourceColumn: BookingKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 85b862b8-7b73-4998-be08-d01f6d4891f6
+		summarizeBy: count
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 63441536-e8a1-4f1a-a5c6-de7cdee34925
+		summarizeBy: count
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DriverKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 61ac9734-e323-48de-8695-d4cab9c96d5a
+		summarizeBy: count
+		sourceColumn: DriverKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column VehicleKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 8222e403-40e0-46e0-b2b3-2802a4a698a2
+		summarizeBy: count
+		sourceColumn: VehicleKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PickupLocationKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 47e698c2-10e5-4dfc-9f93-e6f374e6a585
+		summarizeBy: count
+		sourceColumn: PickupLocationKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DropLocationKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 103f2505-888e-482a-844a-a52f790cf6fc
+		summarizeBy: count
+		sourceColumn: DropLocationKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 18495842-8946-4210-aa79-217ea0e0c743
+		summarizeBy: count
+		sourceColumn: PaymentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DistanceKM
+		dataType: double
+		lineageTag: 450d0bfd-05c1-469c-9a6f-fa7943da76d8
+		summarizeBy: sum
+		sourceColumn: DistanceKM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ETAAtBookingMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 29fd66cd-8fac-4e70-9d57-2ab2b78ced09
+		summarizeBy: sum
+		sourceColumn: ETAAtBookingMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column EstimatedTimeMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: c1a68c8a-91b6-404e-9a7b-e7d5347a1e40
+		summarizeBy: sum
+		sourceColumn: EstimatedTimeMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualTimeMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: df88c93b-e3e9-481a-9efa-d999c96e81d2
+		summarizeBy: sum
+		sourceColumn: ActualTimeMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column SurgeMultiplier
+		dataType: double
+		lineageTag: 4330798a-ba38-48c9-8e9d-dff332043db2
+		summarizeBy: sum
+		sourceColumn: SurgeMultiplier
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotalFareINR
+		dataType: double
+		lineageTag: d5942044-05c0-45c5-92c2-37c6b13729dc
+		summarizeBy: sum
+		sourceColumn: TotalFareINR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PlatformCommissionINR
+		dataType: double
+		lineageTag: ac2f760a-f402-4b75-953f-6a31dc681393
+		summarizeBy: sum
+		sourceColumn: PlatformCommissionINR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DriverPayoutINR
+		dataType: double
+		lineageTag: 18be4dc0-402a-4d9b-b4a1-ad457da973cc
+		summarizeBy: sum
+		sourceColumn: DriverPayoutINR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BookingStatus
+		dataType: string
+		lineageTag: 2dc60070-671a-4a9e-962d-fff16f933708
+		summarizeBy: none
+		sourceColumn: BookingStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column CancellationFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: b169ae3e-3104-4c6f-b80a-1a1239b7632e
+		summarizeBy: sum
+		sourceColumn: CancellationFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column CancellationReason
+		dataType: string
+		lineageTag: 95a4728a-2087-4278-bea2-14664895a123
+		summarizeBy: none
+		sourceColumn: CancellationReason
+
+		annotation SummarizationSetBy = Automatic
+
+	column CancellationFeeINR
+		dataType: int64
+		formatString: 0
+		lineageTag: edf09958-a318-4f0e-990f-a1fee19db647
+		summarizeBy: sum
+		sourceColumn: CancellationFeeINR
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FlatRaw_Bookings_1M = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Ninad\Desktop\NB Project\Dataset\FlatRaw_Bookings_1M.csv"),[Delimiter=",", Columns=20, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"BookingKey", Int64.Type}, {"DateKey", Int64.Type}, {"CustomerKey", Int64.Type}, {"DriverKey", Int64.Type}, {"VehicleKey", Int64.Type}, {"PickupLocationKey", Int64.Type}, {"DropLocationKey", Int64.Type}, {"PaymentKey", Int64.Type}, {"DistanceKM", type number}, {"ETAAtBookingMinutes", Int64.Type}, {"EstimatedTimeMinutes", Int64.Type}, {"ActualTimeMinutes", Int64.Type}, {"SurgeMultiplier", type number}, {"TotalFareINR", type number}, {"PlatformCommissionINR", type number}, {"DriverPayoutINR", type number}, {"BookingStatus", type text}, {"CancellationFlag", Int64.Type}, {"CancellationReason", type text}, {"CancellationFeeINR", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

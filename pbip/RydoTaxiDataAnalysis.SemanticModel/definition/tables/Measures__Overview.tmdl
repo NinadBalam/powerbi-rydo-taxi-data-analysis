@@ -1,0 +1,263 @@
+table Measures__Overview
+	lineageTag: 05aa4f01-6f87-46f5-89af-70f20a42a72f
+
+	measure 'Total Bookings' = COUNTROWS(FactBookings)
+		formatString: 0
+		lineageTag: a80c0db5-ad85-4558-b0e0-dc0be0a7bf91
+
+	measure 'Completed Trips' = ```
+			
+			CALCULATE(
+			    COUNTROWS(FactBookings),
+			    FactBookings[BookingStatus] = "Completed"
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 16765188-072b-478c-9740-627590340d25
+
+	measure 'Cancellation Rate %' = ```
+			
+			DIVIDE(
+			    CALCULATE(
+			        COUNTROWS(FactBookings),
+			        FactBookings[CancellationFlag] = 1
+			    ),
+			    [Total Bookings]
+			)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a17299af-a9c2-4690-a7d5-0a0bfde87c19
+
+	measure 'Total Commission' =
+			
+			SUM(FactBookings[PlatformCommissionINR])
+		lineageTag: 1c9fd14d-d1b7-48bf-b3ed-cb621a138925
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg ETA' = ```
+			
+			AVERAGE(FactBookings[ETAAtBookingMinutes])
+			
+			```
+		lineageTag: bed4156f-be73-4316-b42d-f3cc3d4ce041
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Excess Time vs Estimate' =
+			
+			AVERAGEX(
+			    FactBookings,
+			    MAX(
+			        0,
+			        FactBookings[ActualTimeMinutes]
+			        - FactBookings[EstimatedTimeMinutes]
+			    )
+			)
+		lineageTag: ffa3dc2c-e014-45d3-9a7b-9834fc43f792
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Late ETA %' = ```
+			
+			DIVIDE(
+			    COUNTROWS(
+			        FILTER(
+			            FactBookings,
+			            FactBookings[ETAAtBookingMinutes] > 10
+			        )
+			    ),
+			    COUNTROWS(FactBookings)
+			)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0021ec15-a5c8-490a-965d-55ce1c93c1b1
+
+	measure 'Completion Rate %' = ```
+			
+			DIVIDE(
+			    CALCULATE(
+			        COUNTROWS(FactBookings),
+			        FactBookings[BookingStatus] = "Completed"
+			    ),
+			    COUNTROWS(FactBookings)
+			)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3e1da8a2-b97c-4e6a-96f8-a1c90e76b45e
+
+	measure 'Total Cancelled Trips' = ```
+			
+			CALCULATE(
+			    COUNTROWS(FactBookings),
+			    FactBookings[CancellationFlag] = 1
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 21f6dba1-84be-4d1d-9640-e2b426c60742
+
+	measure 'Driver Cancellation %' = ```
+			
+			DIVIDE(
+			    CALCULATE(
+			        COUNTROWS(FactBookings),
+			        FactBookings[BookingStatus] = "Cancelled_by_Driver"
+			    ),
+			    [Total Bookings]
+			)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4f70ad77-6bec-43fd-81e4-d7d2d62ea54d
+
+	measure 'Customer Cancellation %' = ```
+			
+			DIVIDE(
+			    CALCULATE(
+			        COUNTROWS(FactBookings),
+			        FactBookings[BookingStatus] = "Cancelled_by_Customer"
+			    ),
+			    [Total Bookings]
+			)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2e7b60bc-9d28-4ccf-ad75-eee685a7dd01
+
+	measure 'Total Drivers' = ```
+			
+			COUNTROWS(DimDriver)
+			
+			```
+		formatString: 0
+		lineageTag: 304f8506-c078-43d3-ab76-fb2fd33e1892
+
+	measure 'Active Drivers' = ```
+			
+			CALCULATE(
+			    COUNTROWS(DimDriver),
+			    DimDriver[IsActiveFlag] = 1
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 8d907038-de9a-4511-be24-c705b966820e
+
+	measure 'Driver Cancelled Trips' = ```
+			
+			CALCULATE(
+			    COUNTROWS(FactBookings),
+			    FactBookings[BookingStatus] = "Cancelled_by_Driver"
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 0e276645-5105-4ca8-a688-38e0db176c9c
+
+	measure 'Driver Cancellation Rate %' = ```
+			
+			DIVIDE(
+			    [Driver Cancelled Trips],
+			    [Total Bookings]
+			)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 543a60ee-e387-4d84-8712-f0ec1cc4fbee
+
+	measure 'Avg Driver Rating' = ```
+			
+			AVERAGE(DimDriver[DriverRating])
+			
+			```
+		lineageTag: d7c856eb-16c6-4f1e-829a-b2bacf3b48f2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Not Active Drivers' = ```
+			
+			CALCULATE(
+			    COUNTROWS(DimDriver),
+			    DimDriver[IsActiveFlag] = 0
+			)
+			
+			```
+		formatString: 0
+		lineageTag: cc649558-ee69-4f07-b953-eb39e98d9758
+
+	measure 'Avg Fare per Ride' = ```
+			
+			AVERAGEX(
+			    FILTER(
+			        FactBookings,
+			        FactBookings[BookingStatus] = "Completed"
+			    ),
+			    FactBookings[TotalFareINR]
+			)
+			
+			```
+		lineageTag: a4e61ed3-e612-47c3-a7cc-5f4b8964ea80
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue per Ride' = ```
+			
+			DIVIDE(
+			    SUM(FactBookings[PlatformCommissionINR]),
+			    CALCULATE(
+			        COUNTROWS(FactBookings),
+			        FactBookings[BookingStatus] = "Completed"
+			    )
+			)
+			
+			```
+		formatString: "₹"\ #,0.00;#,0.00\ -"₹";"₹"\ #,0.00
+		lineageTag: 9ce821df-9eea-44a9-bf55-388315e00ff2
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	measure 'Total Revenue' = CALCULATE(SUM(FactBookings[TotalFareINR]))
+		lineageTag: f45c5d09-3db2-427e-a4ec-c26726fc001d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DriverCancellation2
+		lineageTag: 5988cb0c-755d-437a-b01e-4c2e847b17bc
+
+	measure 'Customer Cancelled Trips' =
+			
+			CALCULATE(
+			    COUNTROWS(FactBookings),
+			    FactBookings[BookingStatus] = "Cancelled_by_Customer"
+			)
+		formatString: 0
+		lineageTag: 2570de0c-c84e-4eaa-ab73-ef29a8980a68
+
+	measure 'In Active Drivers' = ```
+			
+			CALCULATE(
+			    COUNTROWS(DimDriver),
+			    DimDriver[IsActiveFlag] = 0
+			)
+			
+			```
+		formatString: 0
+		lineageTag: b0cdbef6-67ec-4656-9bd6-627c1ca0ab30
+
+	partition Measures__Overview = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

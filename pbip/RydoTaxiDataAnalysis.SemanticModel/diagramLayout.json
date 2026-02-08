@@ -1,0 +1,152 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 1856,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "FlatRaw_Bookings_1M",
+          "nodeLineageTag": "14ae799a-0506-4b01-964f-47df79288699",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 284,
+            "y": 0
+          },
+          "nodeIndex": "FactBookings",
+          "nodeLineageTag": "b495aba1-35fb-47cc-a5f9-913a68fd17c5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 74
+          },
+          "nodeIndex": "DimCustomer",
+          "nodeLineageTag": "1b2f797c-1170-4c5a-a06f-30d5e7227282",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 14
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "1b2bf75f-411a-4ec0-941a-2c099c3efbf3",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 50
+          },
+          "nodeIndex": "DimDriver",
+          "nodeLineageTag": "407c5ab6-1db9-4e0d-b2e7-a9a85675004d",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 38
+          },
+          "nodeIndex": "DimLocation",
+          "nodeLineageTag": "1560d8ce-631e-4228-b4ab-e8f0dd8beafc",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704,
+            "y": 86
+          },
+          "nodeIndex": "DimPayment",
+          "nodeLineageTag": "da8504e2-084b-49c3-b322-4bc660586b0b",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988,
+            "y": 62
+          },
+          "nodeIndex": "DimVehicle",
+          "nodeLineageTag": "43c8ab60-04be-4333-a576-a4aac48b0736",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272,
+            "y": 98
+          },
+          "nodeIndex": "Measures__Overview",
+          "nodeLineageTag": "05aa4f01-6f87-46f5-89af-70f20a42a72f",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556,
+            "y": 98
+          },
+          "nodeIndex": "DaxMeasurePractice",
+          "nodeLineageTag": "7fc360a3-27b9-4a48-8ac6-87524a02ae18",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

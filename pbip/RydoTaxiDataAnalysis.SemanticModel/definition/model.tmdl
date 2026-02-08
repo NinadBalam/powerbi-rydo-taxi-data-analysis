@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["FlatRaw_Bookings_1M","FactBookings","DimCustomer","DimDate","DimDriver","DimLocation","DimPayment","DimVehicle","Measures__Overview","DaxMeasurePractice"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.145.1602.0 (25.07)+10647c9fa319b5e39936cdb21328038c371d1fe4
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table FlatRaw_Bookings_1M
+ref table FactBookings
+ref table DimCustomer
+ref table DimDate
+ref table DateTableTemplate_d33de601-876b-4ae5-a19a-ba94583a8a71
+ref table LocalDateTable_a6daaa0f-d67d-4158-8f32-12e52aabf57a
+ref table DimDriver
+ref table DimLocation
+ref table DimPayment
+ref table DimVehicle
+ref table Measures__Overview
+ref table DaxMeasurePractice
+
+ref cultureInfo en-US
+

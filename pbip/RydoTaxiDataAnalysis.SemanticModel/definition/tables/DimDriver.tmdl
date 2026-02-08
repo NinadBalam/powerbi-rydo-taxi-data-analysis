@@ -1,0 +1,59 @@
+table DimDriver
+	lineageTag: 407c5ab6-1db9-4e0d-b2e7-a9a85675004d
+
+	column DriverKey
+		dataType: int64
+		formatString: 0
+		lineageTag: fe0f29c5-8e31-420c-8e0b-f40b5252dc35
+		summarizeBy: none
+		sourceColumn: DriverKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: e9a75a7b-a072-469b-a391-907c6a496bc7
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column DriverStatus
+		dataType: string
+		lineageTag: 144fc839-b4f0-4d39-a5d1-84ff8b2845ad
+		summarizeBy: none
+		sourceColumn: DriverStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsActiveFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 16488e2a-dc48-4a9a-95f0-2aa9117736f1
+		summarizeBy: none
+		sourceColumn: IsActiveFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column DriverRating
+		dataType: double
+		lineageTag: ea5cfd3c-6357-4b5e-94f9-e9c4e50caba3
+		summarizeBy: none
+		sourceColumn: DriverRating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DimDriver = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Ninad\Desktop\NB Project\Dataset\DimDriver.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"DriverKey", Int64.Type}, {"Gender", type text}, {"DriverStatus", type text}, {"IsActiveFlag", Int64.Type}, {"DriverRating", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

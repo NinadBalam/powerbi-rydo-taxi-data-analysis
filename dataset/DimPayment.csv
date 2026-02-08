@@ -1,0 +1,6 @@
+PaymentKey,PaymentMode
+1,UPI
+2,Cash
+3,Wallet
+4,Credit
+5,Debit

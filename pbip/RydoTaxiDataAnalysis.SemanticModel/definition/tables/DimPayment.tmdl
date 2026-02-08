@@ -1,0 +1,32 @@
+table DimPayment
+	lineageTag: da8504e2-084b-49c3-b322-4bc660586b0b
+
+	column PaymentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: b6d36042-e986-446b-a590-4c7463b7a5eb
+		summarizeBy: none
+		sourceColumn: PaymentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMode
+		dataType: string
+		lineageTag: 06e54808-7dbd-4e98-8520-69ee937ba0b6
+		summarizeBy: none
+		sourceColumn: PaymentMode
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimPayment = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Ninad\Desktop\NB Project\Dataset\DimPayment.csv"),[Delimiter=",", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"PaymentKey", Int64.Type}, {"PaymentMode", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

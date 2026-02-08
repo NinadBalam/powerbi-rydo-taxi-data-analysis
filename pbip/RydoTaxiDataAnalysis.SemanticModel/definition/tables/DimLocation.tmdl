@@ -1,0 +1,69 @@
+table DimLocation
+	lineageTag: 1560d8ce-631e-4228-b4ab-e8f0dd8beafc
+
+	column LocationKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 42f066d3-223e-4758-be8c-467337e32e94
+		summarizeBy: none
+		sourceColumn: LocationKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocationName
+		dataType: string
+		lineageTag: ed98e778-0d20-48dc-b4c7-eb57291a2643
+		summarizeBy: none
+		sourceColumn: LocationName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitude
+		dataType: double
+		lineageTag: 7d4573e2-6f11-4d3f-a23b-6001bbac2162
+		summarizeBy: none
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Longitude
+		dataType: double
+		lineageTag: 8a1a74fe-62c9-4752-9eed-00b675f913e8
+		summarizeBy: none
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ZoneType
+		dataType: string
+		lineageTag: b01f9baf-1b3e-473b-bc12-ec03649528df
+		summarizeBy: none
+		sourceColumn: ZoneType
+
+		annotation SummarizationSetBy = Automatic
+
+	column DemandIndex
+		dataType: int64
+		formatString: 0
+		lineageTag: 18d5f87a-c482-4be1-97f5-f07f9f37261b
+		summarizeBy: none
+		sourceColumn: DemandIndex
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimLocation = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Ninad\Desktop\NB Project\Dataset\DimLocation.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"LocationKey", Int64.Type}, {"LocationName", type text}, {"Latitude", type number}, {"Longitude", type number}, {"ZoneType", type text}, {"DemandIndex", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

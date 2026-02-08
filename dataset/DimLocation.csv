@@ -1,0 +1,24 @@
+LocationKey,LocationName,Latitude,Longitude,ZoneType,DemandIndex
+1,Bandra,19.0607,72.8362,Core City,1
+2,Andheri,19.1136,72.8697,Core City,1
+3,Dadar,19.0176,72.8562,Core City,3
+4,Lower Parel,19.0033,72.8295,Core City,2
+5,Worli,19.0178,72.815,Core City,2
+6,Colaba,18.9067,72.8147,Core City,2
+7,Fort,18.933,72.8355,Core City,1
+8,Mahim,19.033,72.842,Core City,5
+9,Santacruz,19.081,72.8416,Suburb,1
+10,Vile Parle,19.0975,72.844,Suburb,5
+11,Jogeshwari,19.1375,72.8506,Suburb,4
+12,Goregaon,19.1551,72.8496,Suburb,1
+13,Malad,19.1864,72.8484,Suburb,1
+14,Kandivali,19.2056,72.8536,Suburb,1
+15,Borivali,19.2307,72.8567,Suburb,2
+16,Kurla,19.0726,72.8845,Suburb,2
+17,Ghatkopar,19.0864,72.9081,Suburb,5
+18,Vikhroli,19.11,72.926,Suburb,5
+19,Bhandup,19.1457,72.937,Suburb,1
+20,Mulund,19.1726,72.9565,Suburb,5
+21,Mumbai Airport,19.0896,72.8656,Airport,2
+22,Navi Mumbai,19.033,73.0297,Navi Mumbai,5
+23,Thane,19.2183,72.9781,Navi Mumbai,4
